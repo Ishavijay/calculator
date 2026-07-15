@@ -1,0 +1,75 @@
+/* General Page Styling */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e7b2cf, #778be3);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Heading */
+h1 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Calculator Box */
+div {
+    background: white;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Input Fields */
+input {
+    width: 220px;
+    padding: 12px;
+    margin: 10px;
+    border: 2px solid #4CAF50;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2196F3;
+    box-shadow: 0 0 8px rgba(33,150,243,0.5);
+}
+
+/* Buttons */
+button {
+    width: 220px;
+    padding: 12px;
+    margin: 5px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #388E3C;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Result */
+h2 {
+    color: #ffffff;
+    margin-top: 20px;
+    font-size: 28px;
+}
