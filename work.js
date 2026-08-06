@@ -1,34 +1,88 @@
-function add(){
-    let num1=Number(document.getElementById("num1").value);
-    let num2=Number(document.getElementById("num2").value);
-    let ans=num1+num2;
-    document.getElementById("result").innerHTML="result =" + ans;
-}
-function subtract(){
-    let num1=Number(document.getElementById("num1").value);
-    let num2=Number(document.getElementById("num2").value);
+let firstNumber = "";
+let operator = "";
 
-    let ans=num1-num2;
-    document.getElementById("result").innerHTML="result =" + ans;
+function display(value) {
+    document.getElementById("display").value += value;
 }
-function multiply(){
-    let num1=Number(document.getElementById("num1").value);
-    let num2=Number(document.getElementById("num2").value);
 
-    let ans=num1*num2;
-    document.getElementById("result").innerHTML="result =" + ans;
+function cleardisplay() {
+    document.getElementById("display").value = "";
 }
-function divide(){
-    let num1=Number(document.getElementById("num1").value);
-    let num2=Number(document.getElementById("num2").value);
-    if (num2!=0){
-        let ans=num1/num2;
-        document.getElementById("result").innerHTML="result =" + ans;
+
+function add() {
+    firstNumber = document.getElementById("display").value;
+    operator = "+";
+    cleardisplay();
+}
+
+function subtract() {
+    firstNumber = document.getElementById("display").value;
+    operator = "-";
+    cleardisplay();
+}
+
+function multiply() {
+    firstNumber = document.getElementById("display").value;
+    operator = "*";
+    cleardisplay();
+}
+
+function divide() {
+    firstNumber = document.getElementById("display").value;
+    operator = "/";
+    cleardisplay();
+}
+
+function calculate() {
+    let secondNumber = document.getElementById("display").value;
+
+    let a = Number(firstNumber);
+    let b = Number(secondNumber);
+    let result;
+
+    if (operator === "+") {
+        result = a + b;
+    } 
+    else if (operator === "-") {
+        result = a - b;
+    } 
+    else if (operator === "*") {
+        result = a * b;
+    } 
+    else if (operator === "/") {
+        if (b === 0) {
+            result = "Cannot divide by zero";
+        } else {
+            result = a / b;
+        }
     }
-    else{
-        print("cannot be divided");
-        document.getElementById("result").innerHTML="Cannot be divided";
-    }   
-    
+
+    document.getElementById("display").value = result;
+    document.getElementById("result").textContent = "Result: " + result;
+
+    firstNumber = "";
+    operator = "";
 }
 
+function Square() {
+    let number = Number(document.getElementById("display").value);
+    let result = number ** 2;
+
+    document.getElementById("display").value = result;
+    document.getElementById("result").textContent = "Result: " + result;
+}
+
+function Cube() {
+    let number = Number(document.getElementById("display").value);
+    let result = number ** 3;
+
+    document.getElementById("display").value = result;
+    document.getElementById("result").textContent = "Result: " + result;
+}
+
+function clear() {
+    document.getElementById("display").value = "";
+    document.getElementById("result").textContent = "";
+    firstNumber = "";
+    operator = "";
+}
