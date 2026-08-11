@@ -6,7 +6,7 @@ function display(value) {
 }
 
 function cleardisplay() {
-    document.getElementById("display").value = "";
+    document.getElementById("display").value = ""; //Function to clear the display so  that i can right thw next
 }
 
 function add() {
@@ -51,7 +51,7 @@ function calculate() {
     } 
     else if (operator === "/") {
         if (b === 0) {
-            result = "Cannot divide by zero";
+            result = "error";
         } else {
             result = a / b;
         }
